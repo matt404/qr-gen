@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qr-gen-deployment
+  labels:
+    app: qr-gen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: qr-gen
+  template:
+    metadata:
+      labels:
+        app: qr-gen
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: qr-gen
+          image: matt404/qr-gen:IMAGE_VERSION
+          ports:
+            - containerPort: 80
+              protocol: TCP
