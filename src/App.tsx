@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import { FiGrid } from 'react-icons/fi';
 import type { QrType, FormData, ValidationErrors } from './types';
 import { validate } from './validators';
 import { encode } from './encoders';
@@ -45,7 +46,9 @@ function App() {
 
   return (
     <Container className="py-4">
-      <h1 className="text-center mb-4">QR Code Generator</h1>
+      <h1 className="text-center mb-4 d-flex align-items-center justify-content-center gap-2">
+        <FiGrid /> QR Code Generator
+      </h1>
       <TypeSelector selectedType={selectedType} onTypeChange={handleTypeChange} />
       <Row className="mt-3">
         <Col md={6} className="mb-3">
