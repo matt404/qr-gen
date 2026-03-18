@@ -7,6 +7,9 @@ import type {
   EmailData,
   SmsData,
   PlainTextData,
+  PhoneData,
+  GeoData,
+  EventData,
 } from './types';
 
 function escapeWifiSpecialChars(value: string): string {
@@ -25,7 +28,12 @@ export function encodeWifi(data: WifiData): string {
   const enc = data.encryption;
   const ssid = escapeWifiSpecialChars(data.ssid);
   const pass = escapeWifiSpecialChars(data.password);
-  return `WIFI:T:${enc};S:${ssid};P:${pass};;`;
+  let result = `WIFI:T:${enc};S:${ssid};P:${pass};`;
+  if (data.hidden) {
+    result += 'H:true;';
+  }
+  result += ';';
+  return result;
 }
 
 export function encodeVCard(data: VCardData): string {
@@ -42,6 +50,7 @@ export function encodeVCard(data: VCardData): string {
   if (data.email) lines.push(`EMAIL:${data.email}`);
   if (data.organization) lines.push(`ORG:${data.organization}`);
   if (data.title) lines.push(`TITLE:${data.title}`);
+  if (data.url) lines.push(`URL:${data.url}`);
 
   lines.push('END:VCARD');
   return lines.join('\n');
@@ -67,6 +76,30 @@ export function encodePlainText(data: PlainTextData): string {
   return data.text;
 }
 
+export function encodePhone(data: PhoneData): string {
+  return `tel:${data.phone}`;
+}
+
+export function encodeGeo(data: GeoData): string {
+  return `geo:${data.latitude},${data.longitude}`;
+}
+
+function toICalDateTime(date: string, time: string): string {
+  return date.replace(/-/g, '') + 'T' + time.replace(/:/g, '') + '00';
+}
+
+export function encodeEvent(data: EventData): string {
+  const lines: string[] = [
+    'BEGIN:VEVENT',
+    `SUMMARY:${data.title}`,
+  ];
+  if (data.location) lines.push(`LOCATION:${data.location}`);
+  if (data.startDate && data.startTime) lines.push(`DTSTART:${toICalDateTime(data.startDate, data.startTime)}`);
+  if (data.endDate && data.endTime) lines.push(`DTEND:${toICalDateTime(data.endDate, data.endTime)}`);
+  lines.push('END:VEVENT');
+  return lines.join('\n');
+}
+
 export function encode(type: QrType, data: FormData): string {
   switch (type) {
     case 'url':
@@ -81,5 +114,11 @@ export function encode(type: QrType, data: FormData): string {
       return encodeSms(data as SmsData);
     case 'text':
       return encodePlainText(data as PlainTextData);
+    case 'phone':
+      return encodePhone(data as PhoneData);
+    case 'geo':
+      return encodeGeo(data as GeoData);
+    case 'event':
+      return encodeEvent(data as EventData);
   }
 }

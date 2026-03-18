@@ -45,58 +45,58 @@ describe('validateUrl', () => {
 
 describe('validateWifi', () => {
   it('returns no errors when SSID is provided', () => {
-    expect(validateWifi({ ssid: 'MyNetwork', password: 'pass', encryption: 'WPA' })).toEqual({});
+    expect(validateWifi({ ssid: 'MyNetwork', password: 'pass', encryption: 'WPA', hidden: false })).toEqual({});
   });
 
   it('returns error when SSID is empty', () => {
-    expect(validateWifi({ ssid: '', password: 'pass', encryption: 'WPA' })).toEqual({
+    expect(validateWifi({ ssid: '', password: 'pass', encryption: 'WPA', hidden: false })).toEqual({
       ssid: 'Network name is required',
     });
   });
 
   it('returns error when SSID is whitespace only', () => {
-    expect(validateWifi({ ssid: '   ', password: '', encryption: 'nopass' })).toEqual({
+    expect(validateWifi({ ssid: '   ', password: '', encryption: 'nopass', hidden: false })).toEqual({
       ssid: 'Network name is required',
     });
   });
 
   it('does not require password when encryption is nopass', () => {
-    expect(validateWifi({ ssid: 'OpenNet', password: '', encryption: 'nopass' })).toEqual({});
+    expect(validateWifi({ ssid: 'OpenNet', password: '', encryption: 'nopass', hidden: false })).toEqual({});
   });
 
   it('does not require password for WPA either (only SSID required)', () => {
-    expect(validateWifi({ ssid: 'Net', password: '', encryption: 'WPA' })).toEqual({});
+    expect(validateWifi({ ssid: 'Net', password: '', encryption: 'WPA', hidden: false })).toEqual({});
   });
 });
 
 describe('validateVCard', () => {
   it('returns no errors when firstName is provided', () => {
     expect(validateVCard({
-      firstName: 'John', lastName: '', phone: '', email: '', organization: '', title: '',
+      firstName: 'John', lastName: '', phone: '', email: '', organization: '', title: '', url: '',
     })).toEqual({});
   });
 
   it('returns no errors when lastName is provided', () => {
     expect(validateVCard({
-      firstName: '', lastName: 'Doe', phone: '', email: '', organization: '', title: '',
+      firstName: '', lastName: 'Doe', phone: '', email: '', organization: '', title: '', url: '',
     })).toEqual({});
   });
 
   it('returns no errors when both names are provided', () => {
     expect(validateVCard({
-      firstName: 'John', lastName: 'Doe', phone: '', email: '', organization: '', title: '',
+      firstName: 'John', lastName: 'Doe', phone: '', email: '', organization: '', title: '', url: '',
     })).toEqual({});
   });
 
   it('returns error when both names are empty', () => {
     expect(validateVCard({
-      firstName: '', lastName: '', phone: '123', email: 'a@b.com', organization: 'Org', title: 'Dev',
+      firstName: '', lastName: '', phone: '123', email: 'a@b.com', organization: 'Org', title: 'Dev', url: '',
     })).toEqual({ name: 'First name or last name is required' });
   });
 
   it('returns error when both names are whitespace only', () => {
     expect(validateVCard({
-      firstName: '  ', lastName: '  ', phone: '', email: '', organization: '', title: '',
+      firstName: '  ', lastName: '  ', phone: '', email: '', organization: '', title: '', url: '',
     })).toEqual({ name: 'First name or last name is required' });
   });
 });

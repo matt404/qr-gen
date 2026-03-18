@@ -5,7 +5,7 @@ import TypeSelector from './TypeSelector';
 import type { QrType } from '../types';
 
 describe('TypeSelector', () => {
-  const allLabels = ['URL', 'WiFi', 'vCard', 'Email', 'SMS', 'Plain Text'];
+  const allLabels = ['URL', 'WiFi', 'vCard', 'Email', 'SMS', 'Phone', 'Location', 'Event', 'Text'];
 
   it('renders all QR type buttons', () => {
     render(<TypeSelector selectedType="url" onTypeChange={() => {}} />);
@@ -40,7 +40,7 @@ describe('TypeSelector', () => {
     const handleChange = vi.fn();
     render(<TypeSelector selectedType="url" onTypeChange={handleChange} />);
 
-    const expectedTypes: QrType[] = ['url', 'wifi', 'vcard', 'email', 'sms', 'text'];
+    const expectedTypes: QrType[] = ['url', 'wifi', 'vcard', 'email', 'sms', 'phone', 'geo', 'event', 'text'];
     for (let i = 0; i < allLabels.length; i++) {
       await user.click(screen.getByRole('button', { name: allLabels[i] }));
       expect(handleChange).toHaveBeenCalledWith(expectedTypes[i]);

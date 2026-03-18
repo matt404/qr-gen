@@ -7,11 +7,16 @@ import type {
   EmailData,
   SmsData,
   PlainTextData,
+  PhoneData,
+  GeoData,
+  EventData,
   ValidationErrors,
 } from './types';
 
 const URL_PATTERN = /^(https?:\/\/|ftp:\/\/)?[\w-]+(\.[\w-]+)+(:\d+)?(\/\S*)?$/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const LAT_PATTERN = /^-?([0-8]?\d(\.\d+)?|90(\.0+)?)$/;
+const LNG_PATTERN = /^-?(1[0-7]\d(\.\d+)?|180(\.0+)?|[0-9]{1,2}(\.\d+)?)$/;
 
 export function validateUrl(data: UrlData): ValidationErrors {
   const errors: ValidationErrors = {};
@@ -61,6 +66,39 @@ export function validatePlainText(data: PlainTextData): ValidationErrors {
   return errors;
 }
 
+export function validatePhone(data: PhoneData): ValidationErrors {
+  const errors: ValidationErrors = {};
+  if (!data.phone || !data.phone.trim()) {
+    errors.phone = 'Phone number is required';
+  }
+  return errors;
+}
+
+export function validateGeo(data: GeoData): ValidationErrors {
+  const errors: ValidationErrors = {};
+  if (!data.latitude || !LAT_PATTERN.test(data.latitude)) {
+    errors.latitude = 'Please enter a valid latitude (-90 to 90)';
+  }
+  if (!data.longitude || !LNG_PATTERN.test(data.longitude)) {
+    errors.longitude = 'Please enter a valid longitude (-180 to 180)';
+  }
+  return errors;
+}
+
+export function validateEvent(data: EventData): ValidationErrors {
+  const errors: ValidationErrors = {};
+  if (!data.title || !data.title.trim()) {
+    errors.title = 'Event title is required';
+  }
+  if (!data.startDate) {
+    errors.startDate = 'Start date is required';
+  }
+  if (!data.startTime) {
+    errors.startTime = 'Start time is required';
+  }
+  return errors;
+}
+
 export function validate(type: QrType, data: FormData): ValidationErrors {
   switch (type) {
     case 'url':
@@ -75,5 +113,11 @@ export function validate(type: QrType, data: FormData): ValidationErrors {
       return validateSms(data as SmsData);
     case 'text':
       return validatePlainText(data as PlainTextData);
+    case 'phone':
+      return validatePhone(data as PhoneData);
+    case 'geo':
+      return validateGeo(data as GeoData);
+    case 'event':
+      return validateEvent(data as EventData);
   }
 }

@@ -6,7 +6,7 @@ import type { VCardData } from '../../types';
 
 describe('VCardForm', () => {
   const defaultData: VCardData = {
-    firstName: '', lastName: '', phone: '', email: '', organization: '', title: '',
+    firstName: '', lastName: '', phone: '', email: '', organization: '', title: '', url: '',
   };
 
   it('renders all vCard fields', () => {
@@ -34,7 +34,7 @@ describe('VCardForm', () => {
 
   it('displays current data values', () => {
     const data: VCardData = {
-      firstName: 'John', lastName: 'Doe', phone: '555', email: 'j@d.com', organization: 'Acme', title: 'Dev',
+      firstName: 'John', lastName: 'Doe', phone: '555', email: 'j@d.com', organization: 'Acme', title: 'Dev', url: '',
     };
     render(<VCardForm data={data} errors={{}} onChange={() => {}} />);
     expect(screen.getByDisplayValue('John')).toBeInTheDocument();

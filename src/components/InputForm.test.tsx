@@ -5,11 +5,14 @@ import type { QrType, FormData, ValidationErrors } from '../types';
 
 const defaultDataByType: Record<QrType, FormData> = {
   url: { url: '' },
-  wifi: { ssid: '', password: '', encryption: 'WPA' as const },
-  vcard: { firstName: '', lastName: '', phone: '', email: '', organization: '', title: '' },
+  wifi: { ssid: '', password: '', encryption: 'WPA' as const, hidden: false },
+  vcard: { firstName: '', lastName: '', phone: '', email: '', organization: '', title: '', url: '' },
   email: { to: '', subject: '', body: '' },
   sms: { phone: '', message: '' },
   text: { text: '' },
+  phone: { phone: '' },
+  geo: { latitude: '', longitude: '' },
+  event: { title: '', location: '', startDate: '', startTime: '', endDate: '', endTime: '' },
 };
 
 function renderInputForm(type: QrType, data?: FormData, errors?: ValidationErrors) {

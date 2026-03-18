@@ -32,7 +32,8 @@ export default function VCardForm({ data, errors, onChange }: VCardFormProps) {
         </Col>
         <Col md={6}>
           <Form.Group className="mb-3" controlId="lastName">
-            <Form.Label>Last Name</Form.Label>
+    
+        <Form.Label>Last Name</Form.Label>
             <Form.Control
               type="text"
               placeholder="Doe"
@@ -100,6 +101,20 @@ export default function VCardForm({ data, errors, onChange }: VCardFormProps) {
         />
         <Form.Control.Feedback type="invalid">
           {errors.title}
+        </Form.Control.Feedback>
+      </Form.Group>
+
+      <Form.Group className="mb-3" controlId="url">
+        <Form.Label>Website</Form.Label>
+        <Form.Control
+          type="url"
+          placeholder="https://example.com"
+          value={data.url}
+          isInvalid={!!errors.url}
+          onChange={handleChange('url')}
+        />
+        <Form.Control.Feedback type="invalid">
+          {errors.url}
         </Form.Control.Feedback>
       </Form.Group>
     </>

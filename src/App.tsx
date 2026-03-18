@@ -11,11 +11,14 @@ import DownloadButton from './components/DownloadButton';
 
 const DEFAULT_FORM_DATA: Record<QrType, FormData> = {
   url: { url: '' },
-  wifi: { ssid: '', password: '', encryption: 'WPA' },
-  vcard: { firstName: '', lastName: '', phone: '', email: '', organization: '', title: '' },
+  wifi: { ssid: '', password: '', encryption: 'WPA', hidden: false },
+  vcard: { firstName: '', lastName: '', phone: '', email: '', organization: '', title: '', url: '' },
   email: { to: '', subject: '', body: '' },
   sms: { phone: '', message: '' },
   text: { text: '' },
+  phone: { phone: '' },
+  geo: { latitude: '', longitude: '' },
+  event: { title: '', location: '', startDate: '', startTime: '', endDate: '', endTime: '' },
 };
 
 function App() {

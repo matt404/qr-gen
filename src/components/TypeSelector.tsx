@@ -1,5 +1,5 @@
 import { ButtonGroup, Button } from 'react-bootstrap';
-import { FiLink, FiWifi, FiUser, FiMail, FiMessageSquare, FiFileText } from 'react-icons/fi';
+import { FiLink, FiWifi, FiUser, FiMail, FiMessageSquare, FiFileText, FiPhone, FiMapPin, FiCalendar } from 'react-icons/fi';
 import type { QrType } from '../types';
 import type { IconType } from 'react-icons';
 
@@ -14,7 +14,10 @@ const QR_TYPE_LABELS: { type: QrType; label: string; icon: IconType }[] = [
   { type: 'vcard', label: 'vCard', icon: FiUser },
   { type: 'email', label: 'Email', icon: FiMail },
   { type: 'sms', label: 'SMS', icon: FiMessageSquare },
-  { type: 'text', label: 'Plain Text', icon: FiFileText },
+  { type: 'phone', label: 'Phone', icon: FiPhone },
+  { type: 'geo', label: 'Location', icon: FiMapPin },
+  { type: 'event', label: 'Event', icon: FiCalendar },
+  { type: 'text', label: 'Text', icon: FiFileText },
 ];
 
 export default function TypeSelector({ selectedType, onTypeChange }: TypeSelectorProps) {

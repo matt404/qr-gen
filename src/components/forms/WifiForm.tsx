@@ -59,6 +59,15 @@ export default function WifiForm({ data, errors, onChange }: WifiFormProps) {
           {errors.password}
         </Form.Control.Feedback>
       </Form.Group>
+
+      <Form.Check
+        type="switch"
+        id="hidden"
+        label="Hidden network"
+        checked={data.hidden}
+        onChange={(e) => onChange({ ...data, hidden: e.target.checked })}
+        className="mb-3"
+      />
     </>
   );
 }

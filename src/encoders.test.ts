@@ -33,28 +33,33 @@ describe('encodeUrl', () => {
 
 describe('encodeWifi', () => {
   it('produces correct WiFi string for WPA', () => {
-    expect(encodeWifi({ ssid: 'MyNet', password: 'pass123', encryption: 'WPA' }))
+    expect(encodeWifi({ ssid: 'MyNet', password: 'pass123', encryption: 'WPA', hidden: false }))
       .toBe('WIFI:T:WPA;S:MyNet;P:pass123;;');
   });
 
   it('produces correct WiFi string for WEP', () => {
-    expect(encodeWifi({ ssid: 'Net', password: 'key', encryption: 'WEP' }))
+    expect(encodeWifi({ ssid: 'Net', password: 'key', encryption: 'WEP', hidden: false }))
       .toBe('WIFI:T:WEP;S:Net;P:key;;');
   });
 
   it('produces correct WiFi string for nopass', () => {
-    expect(encodeWifi({ ssid: 'OpenNet', password: '', encryption: 'nopass' }))
+    expect(encodeWifi({ ssid: 'OpenNet', password: '', encryption: 'nopass', hidden: false }))
       .toBe('WIFI:T:nopass;S:OpenNet;P:;;');
   });
 
   it('escapes special characters in SSID and password', () => {
-    expect(encodeWifi({ ssid: 'My;Net', password: 'p:ass', encryption: 'WPA' }))
+    expect(encodeWifi({ ssid: 'My;Net', password: 'p:ass', encryption: 'WPA', hidden: false }))
       .toBe('WIFI:T:WPA;S:My\\;Net;P:p\\:ass;;');
   });
 
   it('escapes backslash, comma, colon, semicolon, and quotes', () => {
-    expect(encodeWifi({ ssid: 'a\\b', password: 'c,d"e', encryption: 'WPA' }))
+    expect(encodeWifi({ ssid: 'a\\b', password: 'c,d"e', encryption: 'WPA', hidden: false }))
       .toBe('WIFI:T:WPA;S:a\\\\b;P:c\\,d\\"e;;');
+  });
+
+  it('includes H:true when hidden is true', () => {
+    expect(encodeWifi({ ssid: 'Secret', password: 'pw', encryption: 'WPA', hidden: true }))
+      .toBe('WIFI:T:WPA;S:Secret;P:pw;H:true;;');
   });
 });
 
@@ -67,9 +72,10 @@ describe('encodeVCard', () => {
       email: 'john@example.com',
       organization: 'Acme',
       title: 'Engineer',
+      url: 'https://example.com',
     });
     expect(result).toBe(
-      'BEGIN:VCARD\nVERSION:3.0\nN:Doe;John;;;\nFN:John Doe\nTEL:+1234567890\nEMAIL:john@example.com\nORG:Acme\nTITLE:Engineer\nEND:VCARD'
+      'BEGIN:VCARD\nVERSION:3.0\nN:Doe;John;;;\nFN:John Doe\nTEL:+1234567890\nEMAIL:john@example.com\nORG:Acme\nTITLE:Engineer\nURL:https://example.com\nEND:VCARD'
     );
   });
 
@@ -81,6 +87,7 @@ describe('encodeVCard', () => {
       email: '',
       organization: '',
       title: '',
+      url: '',
     });
     expect(result).toBe('BEGIN:VCARD\nVERSION:3.0\nN:;Jane;;;\nFN:Jane\nEND:VCARD');
   });
@@ -93,6 +100,7 @@ describe('encodeVCard', () => {
       email: '',
       organization: '',
       title: '',
+      url: '',
     });
     expect(result).toContain('N:Smith;;;;');
     expect(result).toContain('FN:Smith');

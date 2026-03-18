@@ -5,7 +5,7 @@ import WifiForm from './WifiForm';
 import type { WifiData } from '../../types';
 
 describe('WifiForm', () => {
-  const defaultData: WifiData = { ssid: '', password: '', encryption: 'WPA' };
+  const defaultData: WifiData = { ssid: '', password: '', encryption: 'WPA', hidden: false };
 
   it('renders SSID, password, and encryption fields', () => {
     render(<WifiForm data={defaultData} errors={{}} onChange={() => {}} />);
@@ -23,7 +23,7 @@ describe('WifiForm', () => {
   });
 
   it('disables password field when encryption is nopass', () => {
-    const data: WifiData = { ssid: 'test', password: '', encryption: 'nopass' };
+    const data: WifiData = { ssid: 'test', password: '', encryption: 'nopass', hidden: false };
     render(<WifiForm data={data} errors={{}} onChange={() => {}} />);
     expect(screen.getByLabelText('Password')).toBeDisabled();
   });
@@ -36,10 +36,10 @@ describe('WifiForm', () => {
   it('clears password when switching to nopass encryption', async () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
-    const data: WifiData = { ssid: 'net', password: 'secret', encryption: 'WPA' };
+    const data: WifiData = { ssid: 'net', password: 'secret', encryption: 'WPA', hidden: false };
     render(<WifiForm data={data} errors={{}} onChange={handleChange} />);
     await user.selectOptions(screen.getByLabelText('Encryption'), 'nopass');
-    expect(handleChange).toHaveBeenCalledWith({ ssid: 'net', password: '', encryption: 'nopass' });
+    expect(handleChange).toHaveBeenCalledWith({ ssid: 'net', password: '', encryption: 'nopass', hidden: false });
   });
 
   it('shows validation error for SSID', () => {
